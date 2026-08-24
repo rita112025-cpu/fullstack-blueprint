@@ -7,6 +7,7 @@
 <meta name="description" content="全端進階藍圖、Git 協作 Checklist 與 SQL 練習台的索引頁">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%90%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -18,7 +19,7 @@
     --surface:#FFFFFF;
     --ink:#16242C;
     --ink-soft:#4E6068;
-    --ink-faint-solid:#7C8B92;
+    --ink-faint-solid:#5E6E76;
     --accent:#C1571B;
     --accent-soft:#F3E3D2;
     --note-soft:#E3ECF1;
@@ -122,6 +123,12 @@
   }
   .closing strong{ color:var(--ink); font-weight:600; }
   .closing p + p{ margin-top:12px; }
+
+  @media (max-width:640px){
+    .card-meta, .card-kind{ font-size:13px; }
+    .card-body p, .facts li, .note, .closing{ font-size:16px; }
+    .titleblock p{ font-size:17px; }
+  }
 </style>
 </head>
 <body>
