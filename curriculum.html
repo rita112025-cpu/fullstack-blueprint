@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全端進階藍圖</title>
+<meta name="description" content="Python／JS／React 進階學習地圖，9 個階段，附學習目標與實作練習">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --paper:#F2F5F6;
+    --paper-line:#D8E1E3;
+    --surface:#FFFFFF;
+    --ink:#16242C;
+    --ink-soft:#4E6068;
+    --ink-faint:#8592974d;
+    --ink-faint-solid:#7C8B92;
+    --accent:#C1571B;
+    --accent-soft:#F3E3D2;
+    --py:#2F6690;
+    --js:#9C7A1E;
+    --react:#1C8C7C;
+    --note-soft:#E3ECF1;
+    --border:#C7D2D6;
+    --border-strong:#9FAFB4;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#121A1F;
+      --paper-line:#1E2A31;
+      --surface:#182229;
+      --ink:#EDEAE2;
+      --ink-soft:#B7C2C6;
+      --ink-faint:#7E8E9459;
+      --ink-faint-solid:#7E8E94;
+      --accent:#E07A3F;
+      --accent-soft:#3A2A1C;
+      --py:#7CB2D6;
+      --js:#D8B45A;
+      --react:#5FCDB9;
+      --note-soft:#1B2732;
+      --border:#2A3941;
+      --border-strong:#3C4C55;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#121A1F;
+    --paper-line:#1E2A31;
+    --surface:#182229;
+    --ink:#EDEAE2;
+    --ink-soft:#B7C2C6;
+    --ink-faint:#7E8E9459;
+    --ink-faint-solid:#7E8E94;
+    --accent:#E07A3F;
+    --accent-soft:#3A2A1C;
+    --py:#7CB2D6;
+    --js:#D8B45A;
+    --react:#5FCDB9;
+    --note-soft:#1B2732;
+    --border:#2A3941;
+    --border-strong:#3C4C55;
+  }
+
+  *{box-sizing:border-box;}
+  html{-webkit-font-smoothing:antialiased;}
+  body{
+    margin:0;
+    background:
+      repeating-linear-gradient(0deg, var(--paper-line) 0px, var(--paper-line) 1px, transparent 1px, transparent 32px),
+      repeating-linear-gradient(90deg, var(--paper-line) 0px, var(--paper-line) 1px, transparent 1px, transparent 32px),
+      var(--paper);
+    color:var(--ink);
+    font-family:"IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    line-height:1.5;
+  }
+  h1,h2,h3{
+    font-family:"IBM Plex Sans Condensed", "IBM Plex Sans", sans-serif;
+    text-wrap:balance;
+    margin:0;
+  }
+  p{ margin:0; }
+  .mono{ font-family:"IBM Plex Mono", ui-monospace, monospace; }
+  .serif{ font-family:"IBM Plex Serif", Georgia, serif; }
+
+  a{ color:inherit; }
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+
+  .page{
+    max-width:1180px;
+    margin:0 auto;
+    padding:56px 28px 120px;
+  }
+
+  /* ---------- title block ---------- */
+  .titleblock{
+    border:1.5px solid var(--border-strong);
+    background:var(--surface);
+    padding:28px 32px;
+    margin-bottom:40px;
+  }
+  .titleblock-eyebrow{
+    font-family:"IBM Plex Mono";
+    font-size:12px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:10px;
+  }
+  .titleblock h1{
+    font-size:clamp(30px, 4vw, 42px);
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+  .titleblock-sub{
+    margin-top:10px;
+    max-width:64ch;
+    color:var(--ink-soft);
+    font-family:"IBM Plex Serif";
+    font-size:16px;
+  }
+  .titleblock-meta{
+    margin-top:24px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(160px,1fr));
+    border-top:1px solid var(--border);
+  }
+  .meta-cell{
+    padding:14px 18px 0;
+    border-left:1px solid var(--border);
+  }
+  .meta-cell:first-child{ border-left:none; padding-left:0; }
+  .meta-label{
+    font-family:"IBM Plex Mono";
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--ink-faint-solid);
+  }
+  .meta-value{
+    margin-top:4px;
+    font-size:15px;
+    font-weight:500;
+  }
+
+  /* ---------- layout: rail + main ---------- */
+  .layout{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:48px;
+    align-items:start;
+  }
+  .rail{
+    position:sticky;
+    top:24px;
+    border-left:2px solid var(--border);
+    padding-left:18px;
+  }
+  .rail-title{
+    font-family:"IBM Plex Mono";
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--ink-faint-solid);
+    margin-bottom:14px;
+  }
+  .rail a{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:100%;
+    text-decoration:none;
+    padding:11px 12px;
+    margin-bottom:2px;
+    font-size:14px;
+    color:var(--ink-soft);
+    position:relative;
+    border:1px solid transparent;
+    transition:background-color .12s ease, border-color .12s ease, color .12s ease;
+  }
+  .rail a::before{
+    content:"";
+    position:absolute;
+    left:-19px;
+    top:50%;
+    width:8px;
+    height:1px;
+    background:var(--border-strong);
+  }
+  .rail a:hover{
+    background:var(--paper);
+    border-color:var(--border);
+    color:var(--ink);
+  }
+  .rail a .n{
+    font-family:"IBM Plex Mono";
+    font-size:11px;
+    color:var(--ink-faint-solid);
+    font-variant-numeric:tabular-nums;
+  }
+  .rail a.active{ color:var(--accent); font-weight:600; background:var(--accent-soft); border-color:var(--accent); }
+  .rail a.active::before{ background:var(--accent); width:12px; left:-23px; }
+  .rail a.active .n{ color:var(--accent); }
+
+  main{ min-width:0; }
+
+  .intro{
+    max-width:70ch;
+    font-family:"IBM Plex Serif";
+    font-size:16.5px;
+    color:var(--ink-soft);
+    margin-bottom:52px;
+  }
+  .intro strong{ color:var(--ink); font-weight:600; }
+
+  /* ---------- phase sheet ---------- */
+  .phase{
+    scroll-margin-top:24px;
+    border:1px solid var(--border);
+    background:var(--surface);
+    margin-bottom:36px;
+  }
+  .phase-head{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    padding:20px 26px;
+    border-bottom:1px solid var(--border);
+    flex-wrap:wrap;
+  }
+  .phase-num{
+    font-family:"IBM Plex Mono";
+    font-size:13px;
+    color:var(--accent);
+    border:1px solid var(--accent);
+    padding:3px 9px;
+    letter-spacing:.05em;
+  }
+  .phase-head h2{
+    font-size:22px;
+    font-weight:600;
+    flex:1;
+    min-width:180px;
+  }
+  .phase-duration{
+    font-family:"IBM Plex Mono";
+    font-size:12px;
+    color:var(--ink-faint-solid);
+    letter-spacing:.03em;
+  }
+  .phase-body{ padding:24px 26px 26px; }
+
+  .goals{
+    font-family:"IBM Plex Serif";
+    font-size:15px;
+    color:var(--ink-soft);
+    margin-bottom:22px;
+    max-width:72ch;
+  }
+
+  .tracks{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+    margin-bottom:22px;
+  }
+  @media (max-width:640px){ .tracks{ grid-template-columns:1fr; } }
+
+  .track-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:"IBM Plex Mono";
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:3px 8px;
+    margin-bottom:10px;
+    border:1px solid currentColor;
+  }
+  .track-tag.py{ color:var(--py); }
+  .track-tag.js{ color:var(--react); }
+  .track-tag.shared{ color:var(--js); }
+  .track-tag.gap{ color:var(--accent); }
+
+  .track ul{
+    margin:0;
+    padding-left:18px;
+    font-size:14.5px;
+    color:var(--ink);
+  }
+  .track li{ margin-bottom:7px; }
+  .track li::marker{ color:var(--ink-faint-solid); }
+
+  .shared-block{
+    border-top:1px dashed var(--border);
+    padding-top:18px;
+    margin-bottom:22px;
+  }
+  .shared-block.first{ border-top:none; padding-top:0; }
+
+  .gap-note{
+    font-family:"IBM Plex Mono";
+    font-size:11.5px;
+    color:var(--ink-faint-solid);
+    margin-top:10px;
+  }
+
+  .evidence{
+    border-left:3px solid var(--py);
+    background:var(--note-soft);
+    padding:12px 16px;
+    margin-bottom:22px;
+  }
+  .evidence-label{
+    font-family:"IBM Plex Mono";
+    font-size:10.5px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--py);
+    margin-bottom:6px;
+  }
+  .evidence p{
+    font-family:"IBM Plex Serif";
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+
+  .crosscut{
+    border:1px dashed var(--border-strong);
+    background:var(--surface);
+    padding:18px 22px;
+    margin-bottom:36px;
+    display:flex;
+    gap:16px;
+    align-items:baseline;
+    flex-wrap:wrap;
+  }
+  .crosscut-tag{
+    font-family:"IBM Plex Mono";
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--react);
+    border:1px solid var(--react);
+    padding:3px 8px;
+    flex-shrink:0;
+  }
+  .crosscut p{
+    font-family:"IBM Plex Serif";
+    font-size:14.5px;
+    color:var(--ink-soft);
+    flex:1;
+    min-width:220px;
+  }
+  .crosscut p strong{ color:var(--ink); }
+
+  .practice{
+    border-left:3px solid var(--accent);
+    background:var(--accent-soft);
+    padding:14px 18px;
+  }
+  .practice-label{
+    font-family:"IBM Plex Mono";
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:6px;
+  }
+  .practice p{
+    font-family:"IBM Plex Serif";
+    font-size:14.5px;
+    color:var(--ink);
+  }
+
+  /* ---------- capstone ---------- */
+  .capstone{
+    border:1.5px solid var(--accent);
+    background:var(--surface);
+    padding:30px 30px 32px;
+    margin-bottom:40px;
+  }
+  .capstone .phase-num{ margin-bottom:14px; display:inline-block; }
+  .capstone h2{ font-size:24px; margin-bottom:14px; }
+  .capstone p{
+    font-family:"IBM Plex Serif";
+    font-size:15.5px;
+    color:var(--ink-soft);
+    max-width:74ch;
+    margin-bottom:18px;
+  }
+  .capstone-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:10px;
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .capstone-list li{
+    font-family:"IBM Plex Mono";
+    font-size:12.5px;
+    border:1px solid var(--border);
+    padding:8px 10px;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- tool link ---------- */
+  .toollink{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    border:1.5px solid var(--react);
+    background:var(--surface);
+    padding:14px 18px;
+    margin-top:16px;
+    text-decoration:none;
+    transition:background-color .12s ease;
+  }
+  .toollink:hover{ background:var(--note-soft); }
+  .toollink-tag{
+    font-family:"IBM Plex Mono";
+    font-size:10.5px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--react);
+    border:1px solid var(--react);
+    padding:3px 8px;
+    flex-shrink:0;
+  }
+  .toollink-body{ flex:1; min-width:0; }
+  .toollink-title{
+    font-family:"IBM Plex Sans Condensed";
+    font-size:15px;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .toollink-desc{
+    font-family:"IBM Plex Serif";
+    font-size:13.5px;
+    color:var(--ink-soft);
+    margin-top:3px;
+  }
+  .backlink{
+    display:inline-block;
+    font-family:"IBM Plex Mono";
+    font-size:11.5px;
+    letter-spacing:.06em;
+    color:var(--ink-faint-solid);
+    text-decoration:none;
+    margin-bottom:18px;
+    border-bottom:1px solid var(--border);
+    padding-bottom:2px;
+  }
+  .backlink:hover{ color:var(--accent); border-color:var(--accent); }
+
+  /* ---------- appendix ---------- */
+  .appendix{
+    border:1px dashed var(--border-strong);
+    background:var(--paper);
+    padding:24px 26px;
+    margin-bottom:36px;
+  }
+  .appendix-head{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:14px;
+    flex-wrap:wrap;
+  }
+  .appendix h2{ font-size:19px; font-weight:600; }
+  .appendix-tag{
+    font-family:"IBM Plex Mono";
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-faint-solid);
+    border:1px solid var(--border-strong);
+    padding:3px 8px;
+  }
+  .appendix p.note{
+    font-family:"IBM Plex Serif";
+    font-size:14px;
+    color:var(--ink-soft);
+    margin-bottom:16px;
+    max-width:70ch;
+  }
+  .appendix-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:10px;
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .appendix-list li{
+    font-family:"IBM Plex Sans";
+    font-size:13.5px;
+    border:1px dashed var(--border);
+    padding:10px 12px;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- closing ---------- */
+  .closing{
+    border-top:1px solid var(--border);
+    padding-top:26px;
+    font-family:"IBM Plex Serif";
+    font-size:15px;
+    color:var(--ink-soft);
+    max-width:72ch;
+  }
+  .closing strong{ color:var(--ink); }
+
+  @media (max-width:860px){
+    .layout{ grid-template-columns:1fr; }
+    .rail{
+      position:static;
+      border-left:none;
+      border-bottom:1px solid var(--border);
+      padding:0 0 14px;
+      margin-bottom:8px;
+      overflow-x:auto;
+    }
+    .rail-title{ display:none; }
+    .rail-list{ display:flex; gap:6px; }
+    .rail a{ width:auto; padding:9px 14px; white-space:nowrap; border:1px solid var(--border); }
+    .rail a::before{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <a class="backlink" href="./index.html">&#8592; 回到學習資料索引</a>
+
+  <div class="titleblock">
+    <div class="titleblock-eyebrow mono">學習地圖 · 後續進修規劃</div>
+    <h1>全端進階藍圖</h1>
+    <p class="titleblock-sub">給已具備基礎程式能力與 Git 版控的工程師,銜接 Python / JavaScript / React 技術棧的下一階段學習教材。</p>
+    <div class="titleblock-meta">
+      <div class="meta-cell">
+        <div class="meta-label">適用對象</div>
+        <div class="meta-value">Python · JS · React 開發者</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-label">建議週期</div>
+        <div class="meta-value">9 個階段,約 11–15 週</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-label">結構</div>
+        <div class="meta-value">每階段:目標 · 雙軌主題 · 實作練習(部分附依據)</div>
+      </div>
+      <div class="meta-cell">
+        <div class="meta-label">日期</div>
+        <div class="meta-value mono">2026-08-24</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="rail">
+      <div class="rail-title">階段索引</div>
+      <div class="rail-list" id="rail-list">
+        <a href="#p0"><span class="n">00</span>Git 協作與 PR 流程</a>
+        <a href="#p1"><span class="n">01</span>語言與工具基本功</a>
+        <a href="#p2"><span class="n">02</span>架構與設計模式</a>
+        <a href="#p3"><span class="n">03</span>資料與非同步</a>
+        <a href="#p4"><span class="n">04</span>測試與除錯深化</a>
+        <a href="#p5"><span class="n">05</span>容器化與部署</a>
+        <a href="#p6"><span class="n">06</span>資安基礎</a>
+        <a href="#p7"><span class="n">07</span>AI／LLM 應用整合</a>
+        <a href="#appendix"><span class="n">·</span>視職務決定</a>
+        <a href="#capstone"><span class="n">08</span>整合專案</a>
+      </div>
+    </nav>
+
+    <main>
+      <p class="intro">
+        這份教材延續「資料結構、架構設計、資料庫、維運、資安、AI 整合」等常見後續學習方向,把每個類別具體落實到 <strong>Python</strong>、<strong>JavaScript／TypeScript</strong> 與 <strong>React</strong> 三個技術棧上,並在每階段搭配可直接動手做的練習。這版對照過既有工作成果與明哲信件後,補上了團隊協作與幾個常見缺口——標示「依據」的項目已對照到具體來源,其餘的「缺口新增」則是一般全端專案常見需求的推論。實際優先順序建議依專案當下需求調整——文末有進一步說明。
+      </p>
+
+      <div class="crosscut">
+        <span class="crosscut-tag mono">橫向貫穿</span>
+        <p><strong>文件產出</strong>——README 結構、OpenAPI/Swagger 自動文件、ADR(架構決策紀錄)。這不是單一階段,而是每個階段都該練習的習慣:每完成一項練習,順手把它記錄成一段可讀的文件。</p>
+      </div>
+
+      <!-- Phase 0 -->
+      <section class="phase" id="p0">
+        <div class="phase-head">
+          <span class="phase-num mono">PHASE 00</span>
+          <h2>Git 協作與 PR 流程</h2>
+          <span class="phase-duration">建議 3–5 天</span>
+        </div>
+        <div class="phase-body">
+          <p class="goals">從「個人會用 Git」進階到「團隊用 GitHub 協作」——這是入職後第一週就會直接用到的規範,優先度高於其餘階段。</p>
+          <div class="shared-block first">
+            <span class="track-tag shared">團隊協作</span>
+            <ul>
+              <li>Branch 策略:何時開新分支、如何命名、何時該與主線同步</li>
+              <li>PR 描述撰寫:說明「改了什麼」與「為什麼改」,並附上驗證方式</li>
+              <li>Code Review:如何給出具體可執行的回饋,以及如何不帶防禦心態地回應他人意見</li>
+              <li>Conventional Commits:統一 commit message 格式,方便追溯與自動產生 changelog</li>
+              <li>Merge vs Rebase 的取捨,以及各自對歷史紀錄的影響</li>
+            </ul>
+          </div>
+          <div class="evidence">
+            <div class="evidence-label mono">依據</div>
+            <p>明哲 8/13 信件明確說明「開發相關工作都是以 GitHub 進行管理」。原教材假設 Git 已會操作,但只涵蓋個人層面,未涵蓋團隊協作規範,故列為入職後第一個優先補強項目。</p>
+          </div>
+          <div class="practice">
+            <div class="practice-label mono">實作練習</div>
+            <p>幫近期一個 commit 補寫一份規範化的 PR 描述,並找同事模擬一次 code review 意見來回。</p>
+          </div>
+          <a class="toollink" href="./git-checklist.html">
+            <span class="toollink-tag mono">互動練習</span>
+            <span class="toollink-body">
+              <span class="toollink-title">Vibe Coder 的樂高生存 Checklist</span>
+              <span class="toollink-desc">7 個 Phase 的可勾選清單,涵蓋 .gitignore 機密檔案、Branch/Worktree、PR 與 Merge 後 Pull、Conflict 與 Restore/Revert 復原,每項附可複製的 AI Prompt。本階段清單中的 code review 回饋、Conventional Commits、Merge vs Rebase 三項不在此工具內,需另外補。</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Phase 1 -->
+      <section class="phase" id="p1">
+        <div class="phase-head">
+          <span class="phase-num mono">PHASE 01</span>
+          <h2>語言與工具基本功強化</h2>
+          <span class="phase-duration">建議 1–2 週</span>
+        </div>
+        <div class="phase-body">
+          <p class="goals">把「能跑」的程式碼提升為「型別安全、可測試、可除錯」的程式碼,並建立自動化風格檢查的習慣。</p>
+          <div class="tracks">
+            <div class="track">
+              <span class="track-tag py">Python</span>
+              <ul>
+                <li>Type hints 搭配 mypy 靜態檢查</li>
+                <li>pytest:fixture、parametrize、mock</li>
+                <li>用 pdb / debugpy 設中斷點,取代 print 除錯</li>
+                <li>Ruff 單一工具完成 format + lint(2026 起已可取代 Black / flake8 / isort 組合)</li>
+              </ul>
+            </div>
+            <div class="track">
+              <span class="track-tag js">JS · React</span>
+              <ul>
+                <li>ES2020+:optional chaining、解構、async/await</li>
+                <li>導入 TypeScript:interface、泛型、strict mode</li>
+                <li>Chrome DevTools 中斷點、React DevTools Profiler</li>
+                <li>ESLint + Prettier 專案規範</li>
+              </ul>
+            </div>
+          </div>
+          <div class="shared-block">
+            <span class="track-tag shared">共同</span>
+            <ul>
+              <li>資料結構直覺:何時用 dict/Map、set,何時該用 tree/graph 表達巢狀資料(如 JSON schema、DOM tree)</li>
+              <li>Big-O 概念:能一眼辨識出 O(n²) 迴圈或重複查詢的效能陷阱</li>
+            </ul>
+          </div>
+          <div class="shared-block">
+            <span class="track-tag gap">缺口新增 · 相依套件管理</span>
+            <ul>
+              <li>Python:uv 或 Poetry 管理虛擬環境與 lockfile</li>
+              <li>JS:pnpm workspace 與 lockfile 的意義(避免「在我機器上可以跑」)</li>
+              <li>Dependabot / Renovate 自動更新 PR,養成定期檢視相依套件的習慣</li>
+            </ul>
+            <p class="gap-note">關聯:與 Phase 06 資安基礎的供應鏈風險相關(OWASP Top 10:2025 新增類別)。</p>
+          </div>
+          <div class="practice">
+            <div class="practice-label mono">實作練習</div>
+            <p>挑一個現有函式或模組,補上完整的 type hints / TypeScript 型別,再為它寫一組單元測試。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Phase 2 -->
+      <section class="phase" id="p2">
+        <div class="phase-head">
+          <span class="phase-num mono">PHASE 02</span>
+          <h2>架構與設計模式</h2>
+          <span class="phase-duration">建議 2 週</span>
+        </div>
+        <div class="phase-body">
+          <p class="goals">學會把「大檔案、多職責」的程式拆分成職責清楚的層級,並統一前後端的 API 溝通規範。</p>
+          <div class="tracks">
+            <div class="track">
+              <span class="track-tag py">Python</span>
+              <ul>
+                <li>分層架構:route/controller → service → repository</li>
+                <li>Repository Pattern 搭配 SQLAlchemy,分離資料存取與業務邏輯</li>
+                <li>Dependency Injection(如 FastAPI 的 Depends)</li>
+              </ul>
+            </div>
+            <div class="track">
+              <span class="track-tag js">JS · React</span>
+              <ul>
+                <li>Component 分層:presentational vs container</li>
+                <li>用 custom hook 抽離重複的邏輯與狀態</li>
+                <li>狀態管理選型:Context API / Zustand / Redux Toolkit,依規模判斷</li>
+                <li>Error Boundary 與 Suspense 的使用時機</li>
+              </ul>
+            </div>
+          </div>
+          <div class="shared-block">
+            <span class="track-tag shared">API 設計</span>
+            <ul>
+              <li>RESTful 資源命名慣例、HTTP status code 的正確使用</li>
+              <li>統一錯誤回應格式(error code、message 結構一致)</li>
+              <li>版本控制策略:URL versioning vs header versioning</li>
+            </ul>
+          </div>
+          <div class="shared-block">
+            <span class="track-tag gap">缺口新增 · 型別契約</span>
+            <ul>
+              <li>前端:用 Zod 驗證表單與 API 回應的形狀</li>
+              <li>後端:用 Pydantic 驗證請求資料,型別即文件</li>
+              <li>由後端 OpenAPI schema 自動產生前端型別,避免前後端型別各寫一份而逐漸漂移</li>
+            </ul>
+          </div>
+          <div class="evidence">
+            <div class="evidence-label mono">依據</div>
+            <p>Form Hub 已用到 <span class="mono">parseMessage()</span> 這類文字解析邏輯,是型別契約的直接銜接點——原教材談 API 設計規範,但沒談前後端型別如何保持一致。</p>
+          </div>
+          <div class="practice">
+            <div class="practice-label mono">實作練習</div>
+            <p>把一個現有的「大檔案、多職責」模組拆分成 service/repository(後端)或 container/presentational + custom hook(前端)。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Phase 3 -->
+      <section class="phase" id="p3">
+        <div class="phase-head">
+          <span class="phase-num mono">PHASE 03</span>
+          <h2>資料與非同步</h2>
+          <span class="phase-duration">建議 2 週</span>
+        </div>
+        <div class="phase-body">
+          <p class="goals">理解查詢效能與快取策略,並掌握前後端各自的非同步處理工具。</p>
+          <div class="tracks">
+            <div class="track">
+              <span class="track-tag py">Python</span>
+              <ul>
+                <li>SQLAlchemy 進階:index 設計、N+1 查詢問題、eager loading</li>
+                <li>Alembic 管理 schema migration</li>
+                <li>asyncio 基礎、async SQLAlchemy</li>
+                <li>背景工作:Celery 或 RQ</li>
+              </ul>
+            </div>
+            <div class="track">
+              <span class="track-tag js">JS · React</span>
+              <ul>
+                <li>TanStack Query(原 React Query,套件名 <span class="mono">@tanstack/react-query</span>)或 SWR 處理 server state 快取與重新驗證</li>
+                <li>debounce / throttle 處理高頻互動</li>
+                <li>WebSocket 或 SSE 實作即時更新</li>
+              </ul>
+            </div>
+          </div>
+          <div class="shared-block">
+            <span class="track-tag shared">資料庫與快取</span>
+            <ul>
+              <li>正規化 vs 反正規化的取捨,依讀寫比例判斷</li>
+              <li>Redis 作為 cache / session store 的常見場景</li>
+              <li>訊息佇列(RabbitMQ / SQS)何時該取代同步呼叫</li>
+            </ul>
+          </div>
+          <div class="shared-block">
+            <span class="track-tag gap">缺口新增 · 資料庫操作安全</span>
+            <ul>
+              <li>Transaction 與鎖:何時該用交易包住多個寫入,避免競爭條件</li>
+              <li>備份與還原演練:不只是設定自動備份,而是真的練習一次「改壞了怎麼救回來」</li>
+            </ul>
+          </div>
+          <div class="shared-block">
+            <span class="track-tag gap">缺口新增 · 資料匯入匯出與批次處理</span>
+            <ul>
+              <li>Python:pandas / openpyxl 讀寫 Excel、資料清洗與格式驗證</li>
+              <li>批次處理的錯誤行回報機制:哪一列錯了、為什麼錯,而不是整批失敗</li>
+            </ul>
+          </div>
+          <div class="evidence">
+            <div class="evidence-label mono">依據</div>
+            <p>既有的追蹤系統以 Excel／Google Sheets 雙軌運作。若後續要把這些流程程式化,資料匯入匯出是最直接的銜接點,但原教材完全沒有涵蓋試算表處理。</p>
+          </div>
+          <div class="practice">
+            <div class="practice-label mono">實作練習</div>
+            <p>為一個現有查詢加上 index 並用 EXPLAIN 驗證效能;前端則用 TanStack Query 為一組現有 API 呼叫加上快取。</p>
+          </div>
+          <a class="toollink" href="./sql-practice.html">
+            <span class="toollink-tag mono">前置練習</span>
+            <span class="toollink-body">
+              <span class="toollink-title">SQL 練習台 — MEP 報價資料庫</span>
+              <span class="toollink-desc">本階段假設 SQL 語法已經會了。若要先把語法補起來,這裡有 14 題可實際執行的練習(vendor / project / item / quote 四表、47 筆資料),從 SELECT/WHERE 一路到 JOIN、GROUP BY/HAVING、子查詢與視窗函數。首次開啟需要能連到 cdnjs.cloudflare.com 載入 SQLite 引擎。</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Phase 4 -->
+      <section class="phase" id="p4">
+        <div class="phase-head">
+          <span class="phase-num mono">PHASE 04</span>
+          <h2>測試與除錯深化</h2>
+          <span class="phase-duration">建議 1–2 週</span>
+        </div>
+        <div class="phase-body">
+          <p class="goals">從「有寫測試」進階到「寫出能防止回歸的測試」,並把測試串進 CI。</p>
+          <div class="tracks">
+            <div class="track">
+              <span class="track-tag py">Python</span>
+              <ul>
+                <li>pytest 的 mock / monkeypatch</li>
+                <li>設定 coverage 門檻並整合進 CI</li>
+              </ul>
+            </div>
+            <div class="track">
+              <span class="track-tag js">JS · React</span>
+              <ul>
+                <li>Vitest / Jest + React Testing Library</li>
+                <li>避免測試實作細節,聚焦使用者行為</li>
+                <li>Playwright 做端對端測試</li>
+              </ul>
+            </div>
+          </div>
+          <div class="shared-block">
+            <span class="track-tag shared">共同</span>
+            <ul>
+              <li>TDD 的取捨:不是每處都需要先寫測試</li>
+              <li>目標是「防止回歸」而非單純追求覆蓋率數字</li>
+            </ul>
+          </div>
+          <div class="practice">
+            <div class="practice-label mono">實作練習</div>
+            <p>為一個近期修復過的 bug 補上 regression test,並確認它會在 CI 中執行。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Phase 5 -->
+      <section class="phase" id="p5">
+        <div class="phase-head">
+          <span class="phase-num mono">PHASE 05</span>
+          <h2>容器化與部署</h2>
+          <span class="phase-duration">建議 1–2 週</span>
+        </div>
+        <div class="phase-body">
+          <p class="goals">讓部署流程從手動變成一鍵可重複的自動化 pipeline。</p>
+          <div class="tracks">
+            <div class="track">
+              <span class="track-tag py">Python</span>
+              <ul>
+                <li>為 API 撰寫多階段建置(multi-stage)Dockerfile</li>
+                <li>docker-compose 組出本地開發環境(API + DB + Redis)</li>
+              </ul>
+            </div>
+            <div class="track">
+              <span class="track-tag js">JS · React</span>
+              <ul>
+                <li>建置產出靜態檔,交由 nginx 或 CDN 提供</li>
+                <li>環境變數與 build-time / runtime 設定分離</li>
+              </ul>
+            </div>
+          </div>
+          <div class="shared-block">
+            <span class="track-tag shared">CI/CD 與雲端</span>
+            <ul>
+              <li>GitHub Actions:lint → test → build → deploy 流程</li>
+              <li>雲端服務(以單一平台為主,如 AWS):API 用 ECS / Lambda,前端靜態站用 S3+CloudFront 或 Vercel</li>
+            </ul>
+          </div>
+          <div class="shared-block">
+            <span class="track-tag gap">缺口新增 · 可觀測性</span>
+            <ul>
+              <li>結構化 logging:用一致的格式記錄,方便事後查詢而不是純文字散落</li>
+              <li>Error tracking(如 Sentry):部署後「怎麼知道壞了」的第一道防線</li>
+              <li>基本指標監控:回應時間、錯誤率等最少要能看到的數字</li>
+            </ul>
+            <p class="gap-note">部署之後系統壞了要怎麼發現,是原教材本階段的明顯斷點。</p>
+          </div>
+          <div class="shared-block">
+            <span class="track-tag gap">缺口新增 · 環境分層</span>
+            <ul>
+              <li>dev / staging / prod 的設定與資料隔離原則</li>
+              <li>避免測試資料污染正式環境,或正式金鑰外洩到開發環境</li>
+            </ul>
+          </div>
+          <div class="practice">
+            <div class="practice-label mono">實作練習</div>
+            <p>把目前仍手動部署的專案,建立一條最小可行的 CI/CD pipeline。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Phase 6 -->
+      <section class="phase" id="p6">
+        <div class="phase-head">
+          <span class="phase-num mono">PHASE 06</span>
+          <h2>資安基礎</h2>
+          <span class="phase-duration">建議 1 週</span>
+        </div>
+        <div class="phase-body">
+          <p class="goals">建立「預設懷疑輸入」的思維,並掌握身分驗證的正確實作方式。</p>
+          <div class="tracks">
+            <div class="track">
+              <span class="track-tag py">Python</span>
+              <ul>
+                <li>SQL Injection 防範:一律使用參數化查詢</li>
+                <li>JWT 簽發與驗證、refresh token 策略</li>
+              </ul>
+            </div>
+            <div class="track">
+              <span class="track-tag js">JS · React</span>
+              <ul>
+                <li>XSS:React 預設會逸出內容,但 dangerouslySetInnerHTML 需特別小心</li>
+                <li>避免把 API key 寫入前端 bundle</li>
+              </ul>
+            </div>
+          </div>
+          <div class="shared-block">
+            <span class="track-tag shared">共同</span>
+            <ul>
+              <li>對照 OWASP Top 10:2025(現行版本;SSRF 已併入 A01,新增供應鏈失效類別),理解 CSRF 與 Session 管理的前後端協作方式</li>
+              <li>OAuth2 flow:前端導向授權、後端交換與儲存 token</li>
+              <li>秘密管理:環境變數與金鑰輪替原則</li>
+            </ul>
+          </div>
+          <div class="practice">
+            <div class="practice-label mono">實作練習</div>
+            <p>對現有登入流程做一次安全檢查清單複查(輸入驗證、token 存放位置、逾時機制)。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Phase 7 -->
+      <section class="phase" id="p7">
+        <div class="phase-head">
+          <span class="phase-num mono">PHASE 07</span>
+          <h2>AI／LLM 應用整合</h2>
+          <span class="phase-duration">選修 · 建議 2 週</span>
+        </div>
+        <div class="phase-body">
+          <p class="goals">2025 年後的職缺描述中出現頻率明顯提高的方向;先掌握串接與 RAG 的基本流程即可,不需要從頭學模型訓練。</p>
+          <div class="tracks">
+            <div class="track">
+              <span class="track-tag py">Python</span>
+              <ul>
+                <li>後端串接 LLM API(如 Anthropic SDK),處理逾時、重試與成本控制</li>
+                <li>向量資料庫基礎(pgvector / Chroma):embedding 儲存與檢索</li>
+              </ul>
+            </div>
+            <div class="track">
+              <span class="track-tag js">JS · React</span>
+              <ul>
+                <li>前端呈現串流(streaming)回應與載入狀態設計</li>
+                <li>對話介面的錯誤與重試 UX</li>
+              </ul>
+            </div>
+          </div>
+          <div class="shared-block">
+            <span class="track-tag shared">共同</span>
+            <ul>
+              <li>Prompt 設計基礎:system/user prompt 結構、few-shot 範例</li>
+              <li>RAG 基本流程:文件 → embedding → 檢索 → 組合 prompt → 回答</li>
+            </ul>
+          </div>
+          <div class="practice">
+            <div class="practice-label mono">實作練習</div>
+            <p>做一個小型「文件問答」原型:上傳文件產生 embedding 存入向量庫,前端輸入問題後,後端做 RAG 檢索並串流回傳答案。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Appendix -->
+      <section class="appendix" id="appendix">
+        <div class="appendix-head">
+          <span class="appendix-tag mono">視職務內容決定</span>
+          <h2>候補主題(暫緩,待確認是否需要)</h2>
+        </div>
+        <p class="note">以下屬於目前無法驗證是否需要的方向,先列出但不編入正式階段,待入職後看到實際專案的技術棧與現有程式碼再決定是否補上。</p>
+        <ul class="appendix-list">
+          <li>權限模型(RBAC)與多租戶設計</li>
+          <li>前端效能與無障礙(Core Web Vitals、a11y)</li>
+          <li>雲端成本監控</li>
+        </ul>
+      </section>
+
+      <!-- Capstone -->
+      <section class="capstone" id="capstone">
+        <span class="phase-num mono">PHASE 08</span>
+        <h2>整合專案:全端小型應用</h2>
+        <p>把 Phase 00–07 的技能整合進一個 Python(FastAPI)後端 + React 前端的小型應用,是檢驗學習成果最直接的方式。建議規模:單一核心功能即可,重點在流程完整,而非功能多寡。</p>
+        <ul class="capstone-list">
+          <li>PR 規範化流程</li>
+          <li>分層架構(service / repository)</li>
+          <li>型別契約(Zod / Pydantic)</li>
+          <li>單元測試 + CI 整合</li>
+          <li>Docker 化部署</li>
+          <li>結構化 logging</li>
+          <li>JWT 身分驗證</li>
+          <li>TanStack Query 快取</li>
+          <li>基本安全檢查清單</li>
+          <li>README + ADR 文件</li>
+          <li>（選）一項 AI 功能</li>
+        </ul>
+      </section>
+
+      <p class="closing">
+        <strong>如何調整這份藍圖：</strong>各階段的先後順序是依「一般後續學習路徑」加上明哲信件與既有工作成果比對後的建議,實際上哪個類別對你目前最優先,仍取決於 SSDC 實際的專案內容與近期的技術債分佈。文中標示「依據」的項目(Git 協作、型別契約、資料匯入匯出)已對照到具體來源,可信度較高;標示「缺口新增」但沒有依據卡的項目,以及附錄中「視職務內容決定」的候補主題,是依一般全端專案常見需求推論,不是依 SSDC 實際專案內容——這部分需要入職後看到專案的技術棧與現有程式碼才能判斷。建議把這份教材當作選單:先挑出與近期工作最相關的 1–2 個階段開始,而不必嚴格照順序執行。
+      </p>
+    </main>
+  </div>
+</div>
+
+<script>
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll('.rail a'));
+    var sections = links
+      .map(function(l){ return document.querySelector(l.getAttribute('href')); })
+      .filter(Boolean);
+
+    var lockedId = null;
+    var unlockTimer = null;
+
+    function setActive(id){
+      links.forEach(function(l){
+        l.classList.toggle('active', l.getAttribute('href') === '#' + id);
+      });
+    }
+
+    function sectionAtTop(){
+      var line = window.innerHeight * 0.25;
+      var current = sections[0];
+      for (var i = 0; i < sections.length; i++){
+        if (sections[i].getBoundingClientRect().top <= line) current = sections[i];
+      }
+      return current;
+    }
+
+    function syncToScroll(){
+      if (lockedId) return;
+      var s = sectionAtTop();
+      if (s) setActive(s.id);
+    }
+
+    links.forEach(function(l){
+      l.addEventListener('click', function(){
+        var id = l.getAttribute('href').slice(1);
+        lockedId = id;
+        setActive(id);
+        clearTimeout(unlockTimer);
+        unlockTimer = setTimeout(function(){
+          lockedId = null;
+          syncToScroll();
+        }, 900);
+      });
+    });
+
+    document.addEventListener('scroll', syncToScroll, { passive: true });
+    window.addEventListener('load', syncToScroll);
+    syncToScroll();
+  })();
+</script>
+</body>
+</html>

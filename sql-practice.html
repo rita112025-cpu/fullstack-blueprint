@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SQL 練習台 — 工程報價資料庫</title>
+<style>
+:root{
+  --ink:#0B1E2D;
+  --slate:#26414F;
+  --paper:#EEF2F4;
+  --card:#FFFFFF;
+  --line:#C6D2DA;
+  --line-soft:#DFE7EC;
+  --blueprint:#1B4E6B;
+  --pass:#0E7C66;
+  --fail:#9E2A2B;
+  --marker:#B07B00;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Noto Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.6;
+  -webkit-text-size-adjust:100%;
+}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--slate);
+}
+
+/* ---------- header ---------- */
+header{
+  background:var(--ink);
+  color:#E8EEF2;
+  padding:14px 16px 12px;
+  border-bottom:3px solid var(--blueprint);
+}
+header h1{
+  margin:2px 0 0;
+  font-size:19px;
+  font-weight:650;
+  letter-spacing:.01em;
+}
+header .eyebrow{color:#7FA6BC}
+header .sub{
+  margin:4px 0 0;
+  font-size:12.5px;
+  color:#9FB9C8;
+  font-family:var(--mono);
+}
+
+/* ---------- tabs (mobile) ---------- */
+nav.tabs{
+  display:flex;
+  background:var(--card);
+  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:20;
+}
+nav.tabs button{
+  flex:1;
+  appearance:none;
+  border:0;
+  background:transparent;
+  padding:11px 4px;
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.08em;
+  color:var(--slate);
+  border-bottom:2px solid transparent;
+  cursor:pointer;
+}
+nav.tabs button[aria-selected="true"]{
+  color:var(--blueprint);
+  border-bottom-color:var(--blueprint);
+  font-weight:700;
+}
+nav.tabs button:focus-visible{outline:2px solid var(--blueprint);outline-offset:-2px}
+
+main{padding:12px 12px 40px;max-width:1400px;margin:0 auto}
+.panel{display:none}
+.panel.is-active{display:block}
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  margin-bottom:12px;
+}
+.card-head{
+  padding:9px 12px;
+  border-bottom:1px solid var(--line-soft);
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  justify-content:space-between;
+}
+.card-body{padding:12px}
+
+/* ---------- exercise list ---------- */
+.level-label{
+  display:flex;align-items:center;gap:8px;
+  margin:16px 0 7px;
+}
+.level-label:first-child{margin-top:2px}
+.level-label span{white-space:nowrap}
+.level-label i{flex:1;height:1px;background:var(--line);display:block}
+.q-item{
+  display:flex;
+  width:100%;
+  text-align:left;
+  gap:10px;
+  align-items:flex-start;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:3px solid var(--line);
+  padding:10px 11px;
+  margin-bottom:6px;
+  cursor:pointer;
+  font-family:var(--sans);
+  font-size:14px;
+  color:var(--ink);
+  line-height:1.45;
+}
+.q-item:hover{border-color:var(--blueprint)}
+.q-item:focus-visible{outline:2px solid var(--blueprint);outline-offset:2px}
+.q-item[data-current="1"]{border-left-color:var(--blueprint);background:#F6FAFC}
+.q-item[data-done="1"]{border-left-color:var(--pass)}
+.q-no{
+  font-family:var(--mono);
+  font-size:11.5px;
+  color:var(--slate);
+  padding-top:2px;
+  min-width:2.4em;
+}
+.q-item[data-done="1"] .q-no{color:var(--pass);font-weight:700}
+
+/* ---------- prompt ---------- */
+#promptBox{border-left:3px solid var(--blueprint)}
+#promptText{margin:0;font-size:15px}
+#promptMeta{margin:0 0 6px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--slate);text-transform:uppercase}
+.note{
+  margin:10px 0 0;padding:9px 10px;
+  background:#FCF6E6;border-left:3px solid var(--marker);
+  font-size:13.5px;
+}
+.note.solution{background:#F1F5F7;border-left-color:var(--blueprint)}
+.note pre{margin:6px 0 0;font-family:var(--mono);font-size:12.5px;white-space:pre-wrap;line-height:1.5}
+
+/* ---------- editor ---------- */
+textarea#editor{
+  width:100%;
+  min-height:150px;
+  resize:vertical;
+  padding:11px;
+  border:1px solid var(--line);
+  background:#0B1E2D;
+  color:#D7E6EF;
+  font-family:var(--mono);
+  font-size:13.5px;
+  line-height:1.65;
+  tab-size:2;
+}
+textarea#editor:focus{outline:2px solid var(--blueprint);outline-offset:1px}
+.toolbar{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+button.btn{
+  appearance:none;
+  font-family:var(--mono);
+  font-size:12.5px;
+  letter-spacing:.06em;
+  padding:9px 13px;
+  border:1px solid var(--ink);
+  background:var(--card);
+  color:var(--ink);
+  cursor:pointer;
+}
+button.btn:hover{background:#E7EEF2}
+button.btn:focus-visible{outline:2px solid var(--blueprint);outline-offset:2px}
+button.btn[disabled]{opacity:.4;cursor:not-allowed}
+button.btn.primary{background:var(--blueprint);border-color:var(--blueprint);color:#fff}
+button.btn.primary:hover{background:#16405A}
+button.btn.accept{background:var(--pass);border-color:var(--pass);color:#fff}
+button.btn.accept:hover{background:#0B6553}
+button.btn.ghost{border-color:var(--line);color:var(--slate)}
+
+/* ---------- verdict stamp ---------- */
+.verdict{
+  display:flex;gap:11px;align-items:flex-start;
+  margin-top:11px;padding:11px;
+  border:1px solid var(--line);
+  background:#FAFCFD;
+}
+.stamp{
+  font-family:var(--mono);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.1em;
+  border:2.5px solid currentColor;
+  padding:7px 9px;
+  line-height:1.1;
+  transform:rotate(-7deg);
+  white-space:nowrap;
+  flex:none;
+  animation:stampin .18s ease-out;
+}
+@keyframes stampin{from{transform:rotate(-7deg) scale(1.35);opacity:.2}to{transform:rotate(-7deg) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.stamp{animation:none}}
+.stamp.pass{color:var(--pass)}
+.stamp.fail{color:var(--fail)}
+.verdict-text{font-size:13.5px}
+.verdict-text ul{margin:5px 0 0;padding-left:18px}
+.verdict-text li{margin:2px 0}
+
+/* ---------- results ---------- */
+.result-meta{
+  font-family:var(--mono);font-size:11.5px;color:var(--slate);
+  padding:7px 12px;border-bottom:1px solid var(--line-soft);
+}
+.table-scroll{overflow:auto;max-height:46vh;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{
+  border-bottom:1px solid var(--line-soft);
+  padding:6px 10px;
+  text-align:left;
+  white-space:nowrap;
+}
+th{
+  position:sticky;top:0;
+  background:#E7EEF2;
+  font-family:var(--mono);
+  font-size:11.5px;
+  letter-spacing:.05em;
+  font-weight:700;
+  color:var(--slate);
+  border-bottom:1px solid var(--line);
+}
+td.num{text-align:right;font-family:var(--mono)}
+td.null{color:#8FA3AE;font-style:italic}
+tbody tr:nth-child(even){background:#F7FAFB}
+.error{
+  margin:0;padding:11px 12px;
+  background:#FBF0F0;border-left:3px solid var(--fail);
+  color:#6E1D1E;font-family:var(--mono);font-size:12.5px;
+  white-space:pre-wrap;
+}
+
+/* ---------- schema ---------- */
+.tbl{margin-bottom:11px;border:1px solid var(--line);background:var(--card)}
+.tbl-head{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:8px 11px;background:#E7EEF2;border-bottom:1px solid var(--line);
+}
+.tbl-head b{font-family:var(--mono);font-size:13px;letter-spacing:.04em}
+.tbl-head small{font-size:11.5px;color:var(--slate)}
+.cols{margin:0;padding:7px 11px;list-style:none;font-family:var(--mono);font-size:12.5px}
+.cols li{display:flex;gap:9px;padding:2.5px 0;border-bottom:1px dotted var(--line-soft)}
+.cols li:last-child{border-bottom:0}
+.cols .cname{min-width:8.5em;color:var(--ink)}
+.cols .ctype{color:#7A8F9C;min-width:5em}
+.cols .cnote{color:var(--slate);font-family:var(--sans);font-size:12px}
+
+/* ---------- boot / status ---------- */
+#boot{
+  padding:14px;margin:0 0 12px;
+  border:1px dashed var(--line);
+  background:var(--card);
+  font-family:var(--mono);font-size:12.5px;color:var(--slate);
+}
+#boot.bad{border-color:var(--fail);color:#6E1D1E;background:#FBF0F0;border-style:solid}
+.progress{font-family:var(--mono);font-size:11.5px;color:var(--slate)}
+
+@media (min-width:1024px){
+  nav.tabs{display:none}
+  main{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start;padding:16px}
+  .panel{display:block}
+  #panel-schema{grid-column:1;order:2}
+  #panel-list{grid-column:1;order:1}
+  #panel-query{grid-column:2;grid-row:1 / span 2}
+  .table-scroll{max-height:52vh}
+}
+</style>
+</head>
+<body>
+<a href="./index.html" style="display:block;font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;padding:10px 16px;background:#16242C;color:#EDEAE2;text-decoration:none;">&#8592; 回到學習資料索引</a>
+
+
+<header>
+  <div class="eyebrow">MEP 報價資料庫 · 離線練習</div>
+  <h1>SQL 練習台</h1>
+  <p class="sub" id="dbStatus">資料庫載入中…</p>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true"  data-tab="list">題目</button>
+  <button role="tab" aria-selected="false" data-tab="query">查詢</button>
+  <button role="tab" aria-selected="false" data-tab="schema">資料表</button>
+</nav>
+
+<main>
+  <!-- 題目 -->
+  <section class="panel is-active" id="panel-list">
+    <div id="boot">正在載入 SQLite 引擎（首次需要網路，之後在此頁面內離線運作）…</div>
+    <div class="card">
+      <div class="card-head">
+        <span class="eyebrow">題目清單</span>
+        <span class="progress" id="progressText">0 / 14 驗收合格</span>
+      </div>
+      <div class="card-body" id="questionList"></div>
+    </div>
+  </section>
+
+  <!-- 查詢 -->
+  <section class="panel" id="panel-query">
+    <div class="card" id="promptBox">
+      <div class="card-body">
+        <p id="promptMeta">自由查詢</p>
+        <p id="promptText">從左側（或「題目」頁）選一題開始，也可以直接在下方寫任何查詢。</p>
+        <div id="hintBox"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="eyebrow">SQL 編輯區</span><span class="eyebrow">Ctrl / ⌘ + Enter 執行</span></div>
+      <div class="card-body">
+        <textarea id="editor" spellcheck="false" placeholder="SELECT * FROM vendor;"></textarea>
+        <div class="toolbar">
+          <button class="btn primary" id="btnRun">執行</button>
+          <button class="btn accept" id="btnCheck" disabled>驗收</button>
+          <button class="btn ghost" id="btnHint" disabled>提示</button>
+          <button class="btn ghost" id="btnSolution" disabled>顯示解答</button>
+          <button class="btn ghost" id="btnReset">重建資料庫</button>
+        </div>
+        <div id="verdict"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="result-meta" id="resultMeta">尚未執行任何查詢。</div>
+      <div class="table-scroll" id="resultArea"></div>
+    </div>
+  </section>
+
+  <!-- 資料表 -->
+  <section class="panel" id="panel-schema">
+    <div class="card">
+      <div class="card-head"><span class="eyebrow">資料表結構</span><span class="eyebrow">點表名可預覽</span></div>
+      <div class="card-body" id="schemaArea"></div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.12.0/sql-wasm.js" id="sqlTag"></script>
+<script>
+/* =========================================================
+   1. 資料集（工程報價情境）
+   ========================================================= */
+const SEED = `
+CREATE TABLE vendor (
+  vendor_id   INTEGER PRIMARY KEY,
+  vendor_name TEXT    NOT NULL,
+  category    TEXT    NOT NULL,
+  city        TEXT    NOT NULL,
+  rating      REAL
+);
+CREATE TABLE project (
+  project_id   INTEGER PRIMARY KEY,
+  project_name TEXT    NOT NULL,
+  city         TEXT    NOT NULL,
+  start_date   TEXT    NOT NULL,
+  budget       INTEGER NOT NULL
+);
+CREATE TABLE item (
+  item_id    INTEGER PRIMARY KEY,
+  project_id INTEGER NOT NULL REFERENCES project(project_id),
+  spec_code  TEXT    NOT NULL,
+  item_name  TEXT    NOT NULL,
+  unit       TEXT    NOT NULL,
+  qty        REAL    NOT NULL
+);
+CREATE TABLE quote (
+  quote_id   INTEGER PRIMARY KEY,
+  item_id    INTEGER NOT NULL REFERENCES item(item_id),
+  vendor_id  INTEGER NOT NULL REFERENCES vendor(vendor_id),
+  quote_date TEXT    NOT NULL,
+  unit_price REAL,
+  lead_days  INTEGER,
+  status     TEXT    NOT NULL
+);
+
+INSERT INTO vendor VALUES
+ (1,'亞新電機','電氣','台北市',4.5),
+ (2,'合鼎水電','水電','新北市',4.1),
+ (3,'東和空調','空調','台北市',3.8),
+ (4,'永立管材','管材','桃園市',4.7),
+ (5,'翔宇機電','電氣','台北市',NULL),
+ (6,'廣泰消防','消防','台中市',4.2),
+ (7,'德昌鋼構','鋼構','新北市',3.9);
+
+INSERT INTO project VALUES
+ (101,'內湖辦公大樓','台北市','2025-03-01',48000000),
+ (102,'新莊廠房擴建','新北市','2025-07-15',26500000),
+ (103,'桃園物流中心','桃園市','2026-01-05',73000000);
+
+INSERT INTO item VALUES
+ (1001,101,'E-01','高壓配電盤','台',2),
+ (1002,101,'E-02','匯流排槽','公尺',180),
+ (1003,101,'A-01','冰水主機','台',1),
+ (1004,101,'P-01','不鏽鋼管 4"','公尺',420),
+ (1005,102,'E-01','高壓配電盤','台',1),
+ (1006,102,'P-02','消防泵浦','台',2),
+ (1007,102,'A-02','風管製作安裝','平方公尺',560),
+ (1008,103,'E-03','電纜 CU 100mm2','公尺',1500),
+ (1009,103,'P-01','不鏽鋼管 4"','公尺',900),
+ (1010,103,'F-01','自動撒水頭','個',640),
+ (1011,103,'A-01','冰水主機','台',3),
+ (1012,103,'E-04','緊急發電機','台',1);
+
+INSERT INTO quote VALUES
+ (1,1001,1,'2025-02-10',186000,45,'得標'),
+ (2,1001,5,'2025-02-11',192500,30,'落選'),
+ (3,1002,1,'2025-02-12',3150,20,'得標'),
+ (4,1002,5,'2025-02-12',2980,35,'落選'),
+ (5,1002,2,'2025-02-14',3320,15,'落選'),
+ (6,1003,3,'2025-02-20',1250000,60,'得標'),
+ (7,1004,4,'2025-02-21',2480,25,'得標'),
+ (8,1004,2,'2025-02-22',2610,18,'落選'),
+ (9,1005,1,'2025-06-30',178000,40,'已報價'),
+ (10,1005,5,'2025-07-02',175400,38,'已報價'),
+ (11,1006,2,'2025-07-05',96000,28,'得標'),
+ (12,1006,6,'2025-07-06',91500,35,'落選'),
+ (13,1007,3,'2025-07-08',1480,22,'得標'),
+ (14,1008,1,'2025-12-01',1180,30,'已報價'),
+ (15,1008,5,'2025-12-02',1095,45,'已報價'),
+ (16,1008,2,'2025-12-03',1240,20,'落選'),
+ (17,1009,4,'2025-12-05',2390,25,'得標'),
+ (18,1009,2,'2025-12-06',2550,18,'落選'),
+ (19,1009,1,'2025-12-06',NULL,NULL,'已報價'),
+ (20,1010,6,'2025-12-10',385,14,'得標'),
+ (21,1010,2,'2025-12-11',412,10,'落選'),
+ (22,1011,3,'2025-12-15',1198000,75,'已報價'),
+ (23,1011,1,'2025-12-16',1265000,60,'落選'),
+ (24,1012,1,'2026-01-08',2450000,90,'已報價'),
+ (25,1012,5,'2026-01-09',2380000,105,'已報價');
+`;
+
+const SCHEMA_DOC = [
+  {name:'vendor', note:'廠商 7 筆', cols:[
+    ['vendor_id','INTEGER','主鍵'],
+    ['vendor_name','TEXT','廠商名稱'],
+    ['category','TEXT','電氣／水電／空調／管材／消防／鋼構'],
+    ['city','TEXT','所在城市'],
+    ['rating','REAL','評分，有 1 筆為 NULL'],
+  ]},
+  {name:'project', note:'專案 3 筆', cols:[
+    ['project_id','INTEGER','主鍵'],
+    ['project_name','TEXT','專案名稱'],
+    ['city','TEXT','所在城市'],
+    ['start_date','TEXT','YYYY-MM-DD'],
+    ['budget','INTEGER','預算（元）'],
+  ]},
+  {name:'item', note:'工項 12 筆', cols:[
+    ['item_id','INTEGER','主鍵'],
+    ['project_id','INTEGER','對應 project'],
+    ['spec_code','TEXT','工項代號'],
+    ['item_name','TEXT','工項名稱'],
+    ['unit','TEXT','單位'],
+    ['qty','REAL','數量'],
+  ]},
+  {name:'quote', note:'報價 25 筆', cols:[
+    ['quote_id','INTEGER','主鍵'],
+    ['item_id','INTEGER','對應 item'],
+    ['vendor_id','INTEGER','對應 vendor'],
+    ['quote_date','TEXT','報價日期'],
+    ['unit_price','REAL','單價，有 1 筆為 NULL'],
+    ['lead_days','INTEGER','交期天數'],
+    ['status','TEXT','已報價／得標／落選'],
+  ]},
+];
+
+/* =========================================================
+   2. 題目（每題參考解答已在 SQLite 3.45.1 實際執行驗證）
+   ========================================================= */
+const LEVELS = ['基礎查詢','表格關聯','彙總統計','進階查詢'];
+const QUESTIONS = [
+ {id:1, level:0, title:'廠商清單依評分排序',
+  prompt:'列出所有廠商的名稱、城市與評分，依評分由高到低排列。',
+  hint:'SELECT 欄位 FROM 表名 ORDER BY 欄位 DESC。SQLite 在 DESC 排序時會把 NULL 放最後。',
+  ordered:true,
+  sql:"SELECT vendor_name, city, rating FROM vendor ORDER BY rating DESC;"},
+
+ {id:2, level:0, title:'單價大於 5000 的報價',
+  prompt:'找出單價大於 5000 的報價，顯示 quote_id、item_id、unit_price。',
+  hint:'用 WHERE 過濾。unit_price 為 NULL 的那筆不會被 > 5000 選中，這是 SQL 的正常行為。',
+  ordered:false,
+  sql:"SELECT quote_id, item_id, unit_price FROM quote WHERE unit_price > 5000;"},
+
+ {id:3, level:0, title:'台北市的電氣廠商',
+  prompt:'找出 category 是「電氣」而且 city 是「台北市」的廠商，顯示名稱與評分。',
+  hint:'兩個條件用 AND 串起來，中文字串一樣用單引號包住。',
+  ordered:false,
+  sql:"SELECT vendor_name, rating FROM vendor WHERE category = '電氣' AND city = '台北市';"},
+
+ {id:4, level:0, title:'指定專案的工項',
+  prompt:'列出 project_id = 103 的所有工項名稱、單位與數量。',
+  hint:'只要查 item 表，用 WHERE project_id = 103。',
+  ordered:false,
+  sql:"SELECT item_name, unit, qty FROM item WHERE project_id = 103;"},
+
+ {id:5, level:1, title:'報價明細（三表關聯）',
+  prompt:'列出每一筆報價的 quote_id、工項名稱、廠商名稱與單價。',
+  hint:'quote 先 JOIN item（用 item_id），再 JOIN vendor（用 vendor_id）。',
+  ordered:false,
+  sql:"SELECT q.quote_id, i.item_name, v.vendor_name, q.unit_price\nFROM quote q\nJOIN item i ON i.item_id = q.item_id\nJOIN vendor v ON v.vendor_id = q.vendor_id;"},
+
+ {id:6, level:1, title:'完全沒報過價的廠商',
+  prompt:'找出沒有任何報價紀錄的廠商名稱。',
+  hint:'LEFT JOIN 之後用 WHERE 右表欄位 IS NULL；或用 NOT IN (SELECT vendor_id FROM quote)。',
+  ordered:false,
+  sql:"SELECT v.vendor_name\nFROM vendor v\nLEFT JOIN quote q ON q.vendor_id = v.vendor_id\nWHERE q.quote_id IS NULL;"},
+
+ {id:7, level:1, title:'各專案的得標項目',
+  prompt:'列出所有 status 為「得標」的報價，顯示專案名稱、工項名稱、單價。',
+  hint:'quote → item → project 三層關聯，再用 WHERE 篩 status。',
+  ordered:false,
+  sql:"SELECT p.project_name, i.item_name, q.unit_price\nFROM quote q\nJOIN item i ON i.item_id = q.item_id\nJOIN project p ON p.project_id = i.project_id\nWHERE q.status = '得標';"},
+
+ {id:8, level:2, title:'各廠商報價筆數與均價',
+  prompt:'統計每家有報過價的廠商：廠商名稱、報價筆數、平均單價（四捨五入到小數 2 位）。',
+  hint:'GROUP BY 廠商，COUNT(*) 算筆數，ROUND(AVG(unit_price), 2) 算均價。AVG 會自動略過 NULL。',
+  ordered:false,
+  sql:"SELECT v.vendor_name, COUNT(*) AS quote_count, ROUND(AVG(q.unit_price), 2) AS avg_price\nFROM quote q JOIN vendor v ON v.vendor_id = q.vendor_id\nGROUP BY v.vendor_name;"},
+
+ {id:9, level:2, title:'每個工項的最低價與比價家數',
+  prompt:'依 item_id 分組，列出每個工項的最低單價與報價筆數。',
+  hint:'MIN(unit_price) 與 COUNT(*) 可以放在同一個 GROUP BY 裡。',
+  ordered:false,
+  sql:"SELECT item_id, MIN(unit_price) AS min_price, COUNT(*) AS quote_count\nFROM quote GROUP BY item_id;"},
+
+ {id:10, level:2, title:'比價達 3 家以上的工項',
+  prompt:'找出報價筆數大於或等於 3 的工項，顯示工項名稱與報價筆數。',
+  hint:'分組後的條件要放 HAVING，不是 WHERE。',
+  ordered:false,
+  sql:"SELECT i.item_name, COUNT(*) AS quote_count\nFROM quote q JOIN item i ON i.item_id = q.item_id\nGROUP BY i.item_id, i.item_name\nHAVING COUNT(*) >= 3;"},
+
+ {id:11, level:3, title:'高於整體均價的報價',
+  prompt:'找出單價高於全部報價平均單價的報價，顯示 quote_id、item_id、unit_price，並依單價由高到低排列。',
+  hint:'WHERE unit_price > (SELECT AVG(unit_price) FROM quote)，括號內是純量子查詢。',
+  ordered:true,
+  sql:"SELECT quote_id, item_id, unit_price\nFROM quote\nWHERE unit_price > (SELECT AVG(unit_price) FROM quote)\nORDER BY unit_price DESC;"},
+
+ {id:12, level:3, title:'每個工項的最低價廠商',
+  prompt:'列出每個工項的最低價那一筆：工項名稱、廠商名稱、單價。',
+  hint:'關聯子查詢：WHERE q.unit_price = (SELECT MIN(q2.unit_price) FROM quote q2 WHERE q2.item_id = q.item_id)。',
+  ordered:false,
+  sql:"SELECT i.item_name, v.vendor_name, q.unit_price\nFROM quote q\nJOIN item i ON i.item_id = q.item_id\nJOIN vendor v ON v.vendor_id = q.vendor_id\nWHERE q.unit_price = (SELECT MIN(q2.unit_price) FROM quote q2 WHERE q2.item_id = q.item_id);"},
+
+ {id:13, level:3, title:'各工項報價排名前 2（視窗函數）',
+  prompt:'排除單價為 NULL 的報價，為每個工項的報價依單價由低到高排名，只留下排名前 2 名，顯示 item_id、vendor_id、unit_price、排名。',
+  hint:'RANK() OVER (PARTITION BY item_id ORDER BY unit_price)，再把整段包成子查詢後過濾排名。視窗函數需要 SQLite 3.25 以上。',
+  ordered:true,
+  sql:"SELECT item_id, vendor_id, unit_price, price_rank FROM (\n  SELECT item_id, vendor_id, unit_price,\n         RANK() OVER (PARTITION BY item_id ORDER BY unit_price) AS price_rank\n  FROM quote WHERE unit_price IS NOT NULL\n) WHERE price_rank <= 2 ORDER BY item_id, price_rank;"},
+
+ {id:14, level:3, title:'各專案得標金額',
+  prompt:'計算每個專案的得標金額（數量 × 得標單價的總和），顯示專案名稱與金額，依金額由大到小排列。',
+  hint:'金額要用 item.qty 乘 quote.unit_price 之後再 SUM，篩選條件是 status = \'得標\'。',
+  ordered:true,
+  sql:"SELECT p.project_name, SUM(i.qty * q.unit_price) AS awarded_amount\nFROM quote q\nJOIN item i ON i.item_id = q.item_id\nJOIN project p ON p.project_id = i.project_id\nWHERE q.status = '得標'\nGROUP BY p.project_id, p.project_name\nORDER BY awarded_amount DESC;"},
+];
+
+/* =========================================================
+   3. 狀態
+   ========================================================= */
+let SQL = null, db = null, currentId = null;
+let done = {};
+
+const $ = id => document.getElementById(id);
+
+const STORE_KEY = 'sqlpad:done';
+
+/* 進度儲存：優先用瀏覽器 localStorage（本機開啟、GitHub Pages 皆可用）。
+   若在支援 window.storage 的環境（如 Claude artifact）則改用該 API。 */
+async function loadProgress(){
+  try{
+    if(window.storage && typeof window.storage.get === 'function'){
+      const r = await window.storage.get(STORE_KEY);
+      if(r && r.value) done = JSON.parse(r.value);
+      return;
+    }
+    const raw = window.localStorage.getItem(STORE_KEY);
+    if(raw) done = JSON.parse(raw);
+  }catch(e){ /* 沒有紀錄或不支援，維持記憶體狀態 */ }
+}
+async function saveProgress(){
+  try{
+    if(window.storage && typeof window.storage.set === 'function'){
+      await window.storage.set(STORE_KEY, JSON.stringify(done));
+      return;
+    }
+    window.localStorage.setItem(STORE_KEY, JSON.stringify(done));
+  }catch(e){ /* 儲存失敗不影響練習 */ }
+}
+
+/* =========================================================
+   4. 載入 SQLite 引擎（依序嘗試多個版本）
+   ========================================================= */
+const CDN_VERSIONS = ['1.12.0','1.10.3','1.8.0','1.14.2'];
+
+function loadScript(src){
+  return new Promise((res, rej)=>{
+    const s = document.createElement('script');
+    s.src = src; s.onload = res; s.onerror = ()=>rej(new Error('載入失敗：'+src));
+    document.head.appendChild(s);
+  });
+}
+
+async function boot(){
+  await loadProgress();
+  renderSchema();
+  renderList();
+
+  let lastErr = null;
+  for(const v of CDN_VERSIONS){
+    const base = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/'+v+'/';
+    try{
+      if(typeof initSqlJs === 'undefined'){ await loadScript(base+'sql-wasm.js'); }
+      SQL = await initSqlJs({ locateFile: f => base + f });
+      buildDb();
+      $('boot').remove();
+      $('dbStatus').textContent = 'SQLite 就緒（sql.js ' + v + '） · 4 個資料表 · 47 筆資料';
+      return;
+    }catch(e){
+      lastErr = e;
+      if(typeof initSqlJs !== 'undefined'){ try{ delete window.initSqlJs; }catch(_){} }
+    }
+  }
+  const b = $('boot');
+  b.className = 'bad';
+  b.textContent = '無法載入 SQLite 引擎（sql.js）。此頁第一次開啟需要能連到 cdnjs.cloudflare.com。'
+    + '請確認網路或改用可連外的瀏覽器再開一次。錯誤訊息：' + (lastErr ? lastErr.message : '未知');
+  $('dbStatus').textContent = '資料庫未載入';
+}
+
+function buildDb(){
+  if(db){ try{ db.close(); }catch(e){} }
+  db = new SQL.Database();
+  db.run(SEED);
+}
+
+/* =========================================================
+   5. 執行與呈現
+   ========================================================= */
+function runSQL(sql){
+  // 回傳 {ok, results[], error}
+  try{
+    const results = db.exec(sql);
+    return {ok:true, results};
+  }catch(e){
+    return {ok:false, error:e.message};
+  }
+}
+
+function isNum(v){ return typeof v === 'number'; }
+
+function renderResult(res, sql){
+  const area = $('resultArea'), meta = $('resultMeta');
+  area.innerHTML = '';
+  if(!res.ok){
+    meta.textContent = '執行失敗';
+    const p = document.createElement('p');
+    p.className = 'error';
+    p.textContent = res.error;
+    area.appendChild(p);
+    return;
+  }
+  if(!res.results.length){
+    meta.textContent = '指令已執行，沒有回傳資料列（例如 INSERT／UPDATE／CREATE，或查詢結果為 0 列）。';
+    return;
+  }
+  const last = res.results[res.results.length - 1];
+  meta.textContent = last.values.length + ' 列 × ' + last.columns.length + ' 欄'
+    + (res.results.length > 1 ? '（共 ' + res.results.length + ' 段結果，此處顯示最後一段）' : '');
+
+  const t = document.createElement('table');
+  const thead = document.createElement('thead');
+  const trh = document.createElement('tr');
+  last.columns.forEach(c=>{
+    const th = document.createElement('th'); th.textContent = c; trh.appendChild(th);
+  });
+  thead.appendChild(trh); t.appendChild(thead);
+
+  const tb = document.createElement('tbody');
+  last.values.slice(0, 300).forEach(row=>{
+    const tr = document.createElement('tr');
+    row.forEach(v=>{
+      const td = document.createElement('td');
+      if(v === null){ td.textContent = 'NULL'; td.className = 'null'; }
+      else if(isNum(v)){ td.textContent = String(v); td.className = 'num'; }
+      else { td.textContent = String(v); }
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb);
+  area.appendChild(t);
+  if(last.values.length > 300){
+    const p = document.createElement('div');
+    p.className = 'result-meta';
+    p.textContent = '（超過 300 列，僅顯示前 300 列）';
+    area.appendChild(p);
+  }
+}
+
+/* =========================================================
+   6. 驗收比對
+   ========================================================= */
+function norm(v){
+  if(v === null || v === undefined) return '\u0000NULL';
+  if(typeof v === 'number'){
+    if(!isFinite(v)) return String(v);
+    return String(Math.round(v * 1e6) / 1e6);
+  }
+  if(v instanceof Uint8Array) return '[blob]';
+  return String(v);
+}
+function rowsToKeys(values){ return values.map(r => r.map(norm).join('\u0001')); }
+
+function compare(user, ref, ordered){
+  if(!user) return {pass:false, reasons:['查詢沒有回傳任何結果表。驗收題請用 SELECT。']};
+  const reasons = [];
+  if(user.columns.length !== ref.columns.length){
+    reasons.push('欄位數不同：你的查詢有 ' + user.columns.length + ' 欄，正解有 ' + ref.columns.length + ' 欄。');
+  }
+  if(user.values.length !== ref.values.length){
+    reasons.push('列數不同：你的查詢有 ' + user.values.length + ' 列，正解有 ' + ref.values.length + ' 列。');
+  }
+  if(reasons.length) return {pass:false, reasons};
+
+  let a = rowsToKeys(user.values), b = rowsToKeys(ref.values);
+  if(!ordered){ a = a.slice().sort(); b = b.slice().sort(); }
+  for(let i = 0; i < a.length; i++){
+    if(a[i] !== b[i]){
+      const show = s => s.split('\u0001').map(x => x === '\u0000NULL' ? 'NULL' : x).join(' | ');
+      reasons.push((ordered ? '第 ' + (i+1) + ' 列' : '有一列') + '內容不同。');
+      reasons.push('你的：' + show(a[i]));
+      reasons.push('正解：' + show(b[i]));
+      return {pass:false, reasons};
+    }
+  }
+  return {pass:true, reasons: ordered ? ['列數、欄數與內容順序全部相符。'] : ['列數、欄數與內容相符（此題不比對排序）。']};
+}
+
+async function check(){
+  const q = QUESTIONS.find(x => x.id === currentId);
+  if(!q || !db) return;
+  const userSql = $('editor').value.trim();
+  if(!userSql){ showVerdict(false, ['編輯區是空的。']); return; }
+
+  const ur = runSQL(userSql);
+  renderResult(ur, userSql);
+  if(!ur.ok){ showVerdict(false, ['SQL 執行錯誤：' + ur.error]); return; }
+
+  const rr = runSQL(q.sql);
+  if(!rr.ok){ showVerdict(false, ['參考解答在此環境執行失敗：' + rr.error]); return; }
+
+  const userTable = ur.results.length ? ur.results[ur.results.length - 1] : null;
+  const refTable  = rr.results[rr.results.length - 1];
+  const verdict = compare(userTable, refTable, q.ordered);
+  showVerdict(verdict.pass, verdict.reasons);
+
+  if(verdict.pass && !done[q.id]){
+    done[q.id] = true;
+    saveProgress();
+    renderList();
+  }
+}
+
+function showVerdict(pass, reasons){
+  const box = $('verdict');
+  box.innerHTML = '';
+  const wrap = document.createElement('div');
+  wrap.className = 'verdict';
+  const stamp = document.createElement('div');
+  stamp.className = 'stamp ' + (pass ? 'pass' : 'fail');
+  stamp.textContent = pass ? '驗收合格' : '不合格';
+  const txt = document.createElement('div');
+  txt.className = 'verdict-text';
+  const ul = document.createElement('ul');
+  reasons.forEach(r=>{ const li = document.createElement('li'); li.textContent = r; ul.appendChild(li); });
+  txt.appendChild(ul);
+  wrap.appendChild(stamp); wrap.appendChild(txt);
+  box.appendChild(wrap);
+}
+
+/* =========================================================
+   7. 畫面
+   ========================================================= */
+function renderList(){
+  const host = $('questionList');
+  host.innerHTML = '';
+  LEVELS.forEach((lv, idx)=>{
+    const h = document.createElement('div');
+    h.className = 'level-label';
+    const s = document.createElement('span');
+    s.className = 'eyebrow';
+    s.textContent = String(idx+1).padStart(2,'0') + ' · ' + lv;
+    const i = document.createElement('i');
+    h.appendChild(s); h.appendChild(i);
+    host.appendChild(h);
+
+    QUESTIONS.filter(q => q.level === idx).forEach(q=>{
+      const b = document.createElement('button');
+      b.className = 'q-item';
+      b.type = 'button';
+      if(done[q.id]) b.dataset.done = '1';
+      if(currentId === q.id) b.dataset.current = '1';
+      const no = document.createElement('span');
+      no.className = 'q-no';
+      no.textContent = done[q.id] ? '✓ ' + q.id : String(q.id).padStart(2,'0');
+      const tx = document.createElement('span');
+      tx.textContent = q.title;
+      b.appendChild(no); b.appendChild(tx);
+      b.addEventListener('click', ()=> selectQuestion(q.id));
+      host.appendChild(b);
+    });
+  });
+  const n = Object.keys(done).filter(k=>done[k]).length;
+  $('progressText').textContent = n + ' / ' + QUESTIONS.length + ' 驗收合格';
+}
+
+function selectQuestion(id){
+  currentId = id;
+  const q = QUESTIONS.find(x => x.id === id);
+  $('promptMeta').textContent = '第 ' + q.id + ' 題 · ' + LEVELS[q.level] + (q.ordered ? ' · 順序需一致' : ' · 不比對排序');
+  $('promptText').textContent = q.prompt;
+  $('hintBox').innerHTML = '';
+  $('verdict').innerHTML = '';
+  $('btnCheck').disabled = false;
+  $('btnHint').disabled = false;
+  $('btnSolution').disabled = false;
+  $('editor').value = '';
+  renderList();
+  switchTab('query');
+  $('editor').focus();
+}
+
+function renderSchema(){
+  const host = $('schemaArea');
+  SCHEMA_DOC.forEach(t=>{
+    const box = document.createElement('div');
+    box.className = 'tbl';
+    const head = document.createElement('div');
+    head.className = 'tbl-head';
+    const b = document.createElement('b'); b.textContent = t.name;
+    const sm = document.createElement('small'); sm.textContent = t.note;
+    head.appendChild(b); head.appendChild(sm);
+    head.style.cursor = 'pointer';
+    head.addEventListener('click', ()=>{
+      $('editor').value = 'SELECT * FROM ' + t.name + ';';
+      switchTab('query');
+      run();
+    });
+    const ul = document.createElement('ul');
+    ul.className = 'cols';
+    t.cols.forEach(c=>{
+      const li = document.createElement('li');
+      const a = document.createElement('span'); a.className = 'cname'; a.textContent = c[0];
+      const d = document.createElement('span'); d.className = 'ctype'; d.textContent = c[1];
+      const e = document.createElement('span'); e.className = 'cnote'; e.textContent = c[2];
+      li.appendChild(a); li.appendChild(d); li.appendChild(e);
+      ul.appendChild(li);
+    });
+    box.appendChild(head); box.appendChild(ul);
+    host.appendChild(box);
+  });
+}
+
+function switchTab(name){
+  document.querySelectorAll('nav.tabs button').forEach(b=>{
+    b.setAttribute('aria-selected', String(b.dataset.tab === name));
+  });
+  document.querySelectorAll('.panel').forEach(p=>{
+    p.classList.toggle('is-active', p.id === 'panel-' + name);
+  });
+  if(window.innerWidth < 1024) window.scrollTo({top:0});
+}
+
+function run(){
+  if(!db){ return; }
+  const sql = $('editor').value.trim();
+  if(!sql){ return; }
+  renderResult(runSQL(sql), sql);
+  if(window.innerWidth < 1024){
+    $('resultMeta').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+}
+
+/* =========================================================
+   8. 事件
+   ========================================================= */
+document.querySelectorAll('nav.tabs button').forEach(b=>{
+  b.addEventListener('click', ()=> switchTab(b.dataset.tab));
+});
+$('btnRun').addEventListener('click', run);
+$('btnCheck').addEventListener('click', check);
+$('btnHint').addEventListener('click', ()=>{
+  const q = QUESTIONS.find(x => x.id === currentId);
+  if(!q) return;
+  const host = $('hintBox');
+  host.innerHTML = '';
+  const d = document.createElement('div');
+  d.className = 'note';
+  d.textContent = '提示：' + q.hint;
+  host.appendChild(d);
+});
+$('btnSolution').addEventListener('click', ()=>{
+  const q = QUESTIONS.find(x => x.id === currentId);
+  if(!q) return;
+  const host = $('hintBox');
+  const d = document.createElement('div');
+  d.className = 'note solution';
+  d.textContent = '參考解答（不是唯一寫法，能得到相同結果就算合格）：';
+  const pre = document.createElement('pre');
+  pre.textContent = q.sql;
+  d.appendChild(pre);
+  host.appendChild(d);
+});
+$('btnReset').addEventListener('click', ()=>{
+  if(!SQL){ return; }
+  buildDb();
+  $('resultMeta').textContent = '資料庫已重建，回到初始 47 筆資料。';
+  $('resultArea').innerHTML = '';
+  $('verdict').innerHTML = '';
+});
+$('editor').addEventListener('keydown', e=>{
+  if((e.ctrlKey || e.metaKey) && e.key === 'Enter'){ e.preventDefault(); run(); }
+});
+
+boot();
+</script>
+</body>
+</html>
