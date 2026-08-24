@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>全端進階藍圖</title>
 <meta name="description" content="Python／JS／React 進階學習地圖，9 個階段，附學習目標與實作練習">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%90%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,7 +19,7 @@
     --ink:#16242C;
     --ink-soft:#4E6068;
     --ink-faint:#8592974d;
-    --ink-faint-solid:#7C8B92;
+    --ink-faint-solid:#5E6E76;
     --accent:#C1571B;
     --accent-soft:#F3E3D2;
     --py:#2F6690;
@@ -529,6 +531,18 @@
     .rail-list{ display:flex; gap:6px; }
     .rail a{ width:auto; padding:9px 14px; white-space:nowrap; border:1px solid var(--border); }
     .rail a::before{ display:none; }
+  }
+
+  /* ---------- mobile legibility ---------- */
+  @media (max-width:640px){
+    .titleblock-eyebrow, .meta-label, .track-tag, .phase-duration,
+    .gap-note, .evidence-label, .practice-label, .appendix-tag,
+    .rail a .n, .section-label, .hub-card-meta{ font-size:13px; }
+    .phase-num, .capstone-list li, .hub-card-cta{ font-size:14px; }
+    .goals, .track ul, .track li, .evidence p, .practice p, .closing,
+    .appendix p.note, .appendix-list li, .hub-card p{ font-size:16px; }
+    .titleblock-sub{ font-size:17px; }
+    .rail a{ font-size:15px; }
   }
 </style>
 </head>
