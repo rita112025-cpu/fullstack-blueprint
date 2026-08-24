@@ -36,7 +36,7 @@
       --paper-line:#1E2A31;
       --surface:#182229;
       --ink:#EDEAE2;
-      --ink-soft:#B7C2C6;
+      --ink-soft:#CBD6DA;
       --ink-faint:#7E8E9459;
       --ink-faint-solid:#7E8E94;
       --accent:#E07A3F;
@@ -54,7 +54,7 @@
     --paper-line:#1E2A31;
     --surface:#182229;
     --ink:#EDEAE2;
-    --ink-soft:#B7C2C6;
+    --ink-soft:#CBD6DA;
     --ink-faint:#7E8E9459;
     --ink-faint-solid:#7E8E94;
     --accent:#E07A3F;
@@ -545,6 +545,27 @@
     .titleblock-sub{ font-size:17px; }
     .rail a{ font-size:15px; }
   }
+
+  /* ---- external video links - option B ---- */
+  .ext-links{
+    margin-top:18px;
+    border:1px dashed var(--border-strong);
+    background: color-mix(in srgb, var(--paper) 80%, var(--surface) 20%);
+    padding:14px 16px;
+  }
+  .ext-label{
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--ink-faint-solid);
+    margin-bottom:8px;
+  }
+  .ext-links ul{ margin:0; padding-left:18px; }
+  .ext-links li{ font-size:14px; margin:6px 0; color:var(--ink-soft); }
+  .ext-links a{ text-decoration:underline; text-underline-offset:3px; }
+  .ext-links a:hover{ color:var(--accent); }
+  .ext-links .meta{ font-family:"IBM Plex Mono"; font-size:11px; color:var(--ink-faint-solid); margin-left:6px; }
+
 </style>
 </head>
 <body>
@@ -638,6 +659,13 @@
               <span class="toollink-desc">7 個 Phase 的可勾選清單,涵蓋 .gitignore 機密檔案、Branch/Worktree、PR 與 Merge 後 Pull、Conflict 與 Restore/Revert 復原,每項附可複製的 AI Prompt。本階段清單中的 code review 回饋、Conventional Commits、Merge vs Rebase 三項不在此工具內,需另外補。</span>
             </span>
           </a>
+        
+          <div class="ext-links">
+            <div class="ext-label mono">延伸觀看（外部連結，非內嵌）</div>
+            <ul>
+              <li><a href="https://www.youtube.com/watch?v=RGOj5yH7evk" target="_blank" rel="noopener">Git and GitHub for Beginners - Crash Course</a> <span class="meta">freeCodeCamp / Gwen Faraday 約 1 小時</span> — 基礎指令、branch、merge、fork 完整流程</li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -813,6 +841,14 @@
               <span class="toollink-desc">本階段假設 SQL 語法已經會了。若要先把語法補起來,這裡有 14 題可實際執行的練習(vendor / project / item / quote 四表、47 筆資料),從 SELECT/WHERE 一路到 JOIN、GROUP BY/HAVING、子查詢與視窗函數。首次開啟需要能連到 cdnjs.cloudflare.com 載入 SQLite 引擎。</span>
             </span>
           </a>
+        
+          <div class="ext-links">
+            <div class="ext-label mono">延伸觀看（外部連結，非內嵌）</div>
+            <ul>
+              <li><a href="https://www.youtube.com/watch?v=5OdVJbNCSso" target="_blank" rel="noopener">SQL Full Course for free 🐬</a> <span class="meta">Bro Code 約 4 小時</span> — MySQL 入門到 INDEX、JOIN、VIEW、TRIGGER</li>
+              <li><a href="https://www.youtube.com/watch?v=TO4aQ3ghFOc" target="_blank" rel="noopener">FastAPI Beyond CRUD Full Course</a> <span class="meta">Ssali Jonathan 約 12 小時</span> — SQLModel、JWT、Redis、Celery、測試、部署到 Render — 重點章節：SQLModel、Alembic、CRUD、Auth</li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -987,6 +1023,13 @@
             <div class="practice-label mono">實作練習</div>
             <p>做一個小型「文件問答」原型:上傳文件產生 embedding 存入向量庫,前端輸入問題後,後端做 RAG 檢索並串流回傳答案。</p>
           </div>
+        
+          <div class="ext-links">
+            <div class="ext-label mono">延伸觀看（外部連結，非內嵌）</div>
+            <ul>
+              <li><a href="https://www.youtube.com/watch?v=BZPtP08OHvc" target="_blank" rel="noopener">Full-Stack Developer Roadmap 2026 (with AI) — Complete Guide from Zero</a> <span class="meta">ShadhinPath</span> — 含 AI 工程、RAG、Vector DB、Agents 的 2026 版本</li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -1022,6 +1065,13 @@
           <li>README + ADR 文件</li>
           <li>（選）一項 AI 功能</li>
         </ul>
+      
+          <div class="ext-links">
+            <div class="ext-label mono">總覽地圖（外部連結）</div>
+            <ul>
+              <li><a href="https://www.youtube.com/watch?v=tCSxM0NQ0pk" target="_blank" rel="noopener">Complete Full Stack Roadmap 2026 🔥 | Learn from Scratch to Advanced</a> <span class="meta"></span> — 從 HTML 到部署、Docker、履歷的總覽地圖</li>
+            </ul>
+          </div>
       </section>
 
       <p class="closing">
